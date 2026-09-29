@@ -1,0 +1,164 @@
+from tkinter import *
+from tkinter import messagebox
+
+root = Tk()
+root.geometry("400x300")
+root.title("Denomination Counter")
+
+def topwin():
+    top = Toplevel(root)
+    top.geometry("500x600")
+    top.title("Denomination Calculator")
+
+    label = Label(top, text="Enter total amount")
+    label.pack(pady=20)
+
+    amount_entry = Entry(top)
+    amount_entry.pack()
+
+    def calculate():
+        try:
+            amount = int(amount_entry.get())
+
+            if amount < 0:
+                raise ValueError
+
+            answer = messagebox.askyesno(
+                "Confirmation",
+                "Do you want to calculate the denomination count?"
+            )
+
+            if not answer:
+                return
+
+            remaining = amount
+
+            notes_2000 = remaining // 2000
+            remaining %= 2000
+
+            notes_500 = remaining // 500
+            remaining %= 500
+
+            notes_200 = remaining // 200
+            remaining %= 200
+
+            notes_100 = remaining // 100
+            remaining %= 100
+
+            notes_50 = remaining // 50
+            remaining %= 50
+
+            notes_20 = remaining // 20
+            remaining %= 20
+
+            notes_10 = remaining // 10
+            remaining %= 10
+
+            notes_5 = remaining // 5
+            remaining %= 5
+
+            notes_1 = remaining
+
+            result_2000.delete(0, END)
+            result_2000.insert(0, notes_2000)
+
+            result_500.delete(0, END)
+            result_500.insert(0, notes_500)
+
+            result_200.delete(0, END)
+            result_200.insert(0, notes_200)
+
+            result_100.delete(0, END)
+            result_100.insert(0, notes_100)
+
+            result_50.delete(0, END)
+            result_50.insert(0, notes_50)
+
+            result_20.delete(0, END)
+            result_20.insert(0, notes_20)
+
+            result_10.delete(0, END)
+            result_10.insert(0, notes_10)
+
+            result_5.delete(0, END)
+            result_5.insert(0, notes_5)
+
+            result_1.delete(0, END)
+            result_1.insert(0, notes_1)
+
+        except ValueError:
+            messagebox.showerror(
+                "Error",
+                "Please enter a valid number."
+            )
+
+    btn = Button(top, text="Calculate", command=calculate)
+    btn.pack(pady=20)
+
+    result_label = Label(
+        top,
+        text="Here are the number of notes for each denomination"
+    )
+    result_label.pack(pady=10)
+
+    label_2000 = Label(top, text="2000")
+    label_2000.pack()
+
+    result_2000 = Entry(top)
+    result_2000.pack()
+
+    label_500 = Label(top, text="500")
+    label_500.pack()
+
+    result_500 = Entry(top)
+    result_500.pack()
+
+    label_200 = Label(top, text="200")
+    label_200.pack()
+
+    result_200 = Entry(top)
+    result_200.pack()
+
+    label_100 = Label(top, text="100")
+    label_100.pack()
+
+    result_100 = Entry(top)
+    result_100.pack()
+
+    label_50 = Label(top, text="50")
+    label_50.pack()
+
+    result_50 = Entry(top)
+    result_50.pack()
+
+    label_20 = Label(top, text="20")
+    label_20.pack()
+
+    result_20 = Entry(top)
+    result_20.pack()
+
+    label_10 = Label(top, text="10")
+    label_10.pack()
+
+    result_10 = Entry(top)
+    result_10.pack()
+
+    label_5 = Label(top, text="5")
+    label_5.pack()
+
+    result_5 = Entry(top)
+    result_5.pack()
+
+    label_1 = Label(top, text="1")
+    label_1.pack()
+
+    result_1 = Entry(top)
+    result_1.pack()
+
+l = Label(root, text="Hey User! Welcome to Denomination Counter Application.")
+l.pack(pady=30)
+
+btn = Button(root, text="Let's get started!", command=topwin)
+btn.pack()
+
+root.mainloop()
